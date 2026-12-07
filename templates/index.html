@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    <div id="backgroundContainer" class="bg-light">
+    <div class="container-block bg-dark text-end">
+        <button id="darkLightMode" onclick="darkLightMode()" class="bg-transparent border-0 pe-4 pt-4"><i id="darkLightIcon" class="bi bi-moon-fill text-light"></i></button>
+    </div>
+    <div class="container-block text-center bg-dark text-light">
+        <div class = "row justify-content-center">
+            <h1 class="fw-normal">Ticketmaster</h1>
+            <h3>Quickly find tickets around you</h3>
+
+            <div class="col">
+                <br>
+                <!--List options for genre-->
+                <datalist id="datalistOptions">
+                    <option value="Music">
+                    <option value="Sports">
+                    <option value="Theater">
+                    <option value="Family">
+                    <option value="Arts & Theater">
+                    <option value="Concerts">
+                    <option value="Comedy">
+                    <option value="Dance">
+                </datalist>
+                <!--genre user input-->
+                <form action="{% url 'index' %}" method="post">
+                    {% csrf_token %}
+                <div class="input-group mb-3 me-5 ml-5">
+                  <input type="text" id="genre" name="genre" class="form-control" list="datalistOptions" placeholder="Type to search by genre" aria-label="Type to search by genre" aria-describedby="basic-addon2">
+                <!--Location user input-->
+                  <input type="text" id="location" name="location" class="form-control rounded-end" placeholder="Enter a city e.g. Hartford" aria-label="Enter a city e.g. Hartford" aria-describedby="basic-addon2">
+                <button type="submit" class="bg-primary text-light primary-border-subtle rounded-3">Search</button>
+                </div>
+                {% if badoutput %}<div id="badOutput" class="alert alert-danger pb-0" role="alert">{{ badoutput }}</div>{% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+    {% for event in events %}
+
+        <section class="shadow m-4">
+        <div class="cardOutput container-fluid bg-light">
+            <div class="row">
+                <div class="col-md-4 col-12">
+                    <img src="{{ event.image }}" class="img-fluid p-4" alt="Event image">
+                </div>
+                <div class="col-md-4 col-6 ps-4">
+                    <h4 id="performerName" class="performerName text-dark">{{ event.name }}</h4>
+
+                    <h5 id="locationNameOutput" class="text-secondary">
+                        <i class="bi bi-geo-alt-fill text-secondary"></i>{{ event.venue.name }}</h5>
+                    <h6 id="locationStreetAddress" class="text-secondary">{{ event.streetaddress }}</h6>
+                    <h6 id="locationCityState" class="text-secondary">{{ event.city }}, {{ event.state }}</h6>
+                </div>
+                <div class="col-md-4 col-6 pe-4">
+                    <h4 class="date text-end text-dark" id="date">{{ event.date }}</h4>
+                    <h5 class="time text-end text-dark" id="time">{{ event.time }}</h5>
+                    <div class="d-flex justify-content-end">
+
+                        <input type="hidden" name="eventid" value="{{ event.id }}">
+                        <button type="button" class="favoritebutton bg-transparent text-primary border-0" data-url="{% url 'favorites' %}" data-eventid="{{ event.id }}">
+                            {% if event.favorite %}<i id="favorite-icon-{{ event.id }}" class="bi bi-suit-heart-fill"></i>{% else %}<i id="favorite-icon-{{ event.id }}" class="bi bi-suit-heart"></i>{% endif %}
+                        </button>
+                        <a href="{{ event.ticketlink }}"><button class="ticketButton bg-light text-primary rounded-3">
+                            <i class="bi bi-ticket-detailed"></i>Find tickets
+                        </button></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row pe-4 justify-content-center pb-4">
+                <div class="col-12 text-center">
+                         <form class="note-form">
+                            {% csrf_token %}
+                            <label for="userTextInput"></label>
+                            <textarea id="userTextInput" name="userTextInput" class="userTextInput w-75 d-block mx-auto mb-2" placeholder="Enter your note here...">{{ event.note }}</textarea>
+                             <div>
+                                <button type="button" class="save-note-btn note bg-light text-primary rounded-3" data-url="{% url 'note' %}" data-eventid="{{ event.id }}">Save Note</button>
+                             </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% endfor %}
+
+    </div>
+
+{% endblock body %}
