@@ -27,7 +27,7 @@ function darkLightMode(){
         });
 
         //ticketlink button recolor
-        allItems = document.querySelectorAll(".ticketButton.rounded-3");
+        allItems = document.querySelectorAll(".ticketButton.rounded-3, .save-note-btn.note.rounded-3");
 
         allItems.forEach((element) => {
             element.classList.remove("bg-light");
@@ -56,7 +56,7 @@ function darkLightMode(){
         });
 
         //ticketlink button recolor
-        allItems = document.querySelectorAll(".ticketButton.rounded-3, .note.rounded-3");
+        allItems = document.querySelectorAll(".ticketButton.rounded-3, .save-note-btn.note.rounded-3");
 
         allItems.forEach((element) => {
             element.classList.remove("bg-secondary");
